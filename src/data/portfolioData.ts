@@ -154,13 +154,13 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   personal: {
     name: "Tran Thanh Quan",
-    eyebrow: "SOFTWARE ENGINEERING · BACKEND & SYSTEMS",
-    title: "Backend Software Engineer",
+    eyebrow: "SOFTWARE ENGINEER · AI ENGINEER",
+    title: "Software Engineer & AI Engineer",
     email: "tranthanhquan09@gmail.com",
     phone: "+84 974 426 058",
     phoneRaw: "0974426058",
     location: "Ho Chi Minh City, Vietnam",
-    resumeUrl: "/SE196734_Tran_Thanh_Quan_CV.pdf",
+    resumeUrl: "#resumes",
     socials: {
       github: "https://github.com/qwan30",
       linkedin: "https://www.linkedin.com/in/quan-tran-78842b326/",
@@ -178,7 +178,7 @@ export const portfolioData: PortfolioData = {
     heroProofMetrics: [
       {
         metric: "0 Oversells",
-        context: "5,000 reservation attempts across 100 concurrent threads",
+        context: "5,000 order attempts in one local Redis Lua run with 100 concurrent threads",
         source: "JMeter Concurrency Benchmark"
       },
       {
@@ -472,23 +472,23 @@ export const portfolioData: PortfolioData = {
         {
           technique: "Redis Lua Atomic Pre-Gating",
           mechanism: "Executes stock verification and decrement inside a single atomic script in memory",
-          property: "Shields database from 80%+ invalid demand spikes with microsecond latency"
+          property: "Rejects out-of-stock requests before the order write"
         },
         {
           technique: "Two-Layer Compensation Reconciliation",
-          mechanism: "Triggers immediate in-memory rollback on commit failure paired with 30s scheduled drift correction",
-          property: "Eliminates cache/database state drift across distributed failures"
+          mechanism: "Attempts to restore Redis after an order write fails. A 30-second scan reconciles the lab's default item.",
+          property: "Provides immediate compensation and a second check for the default item"
         },
         {
           technique: "Transactional Outbox with Apache Kafka",
           mechanism: "Persists order state and event records in the same ACID transaction before asynchronous relay",
-          property: "Guarantees at-least-once message delivery without distributed 2PC locks"
+          property: "Keeps committed order events available for delivery retries"
         }
       ],
       proofChips: [
-        "0 oversells across 5,000 requests",
-        "443 req/s throughput (5.2x baseline)",
-        "0 Redis/MySQL data drift"
+        "0 oversells in one 5,000-request run",
+        "1,000 orders · 4,000 sellout rejections",
+        "Redis and MySQL stock both ended at 0"
       ],
       techStack: ["Java 21", "Spring Boot", "Redis", "Kafka", "MySQL", "JMeter"],
       githubUrl: "https://github.com/qwan30/Flash-Sale-Concurrency-Engine",
@@ -496,62 +496,51 @@ export const portfolioData: PortfolioData = {
       featuredImageBadge: "Observability",
       thumbnails: [
         {
-          url: "/flashsale-screens/architecture-overview.png",
-          title: "Complete System Architecture & Gating Flow",
+          url: "/flashsale-screens/ddd-modules.png",
+          title: "Java backend module layout",
           badge: "Architecture"
-        },
-        {
-          url: "/flashsale-screens/strategy-comparison.png",
-          title: "4-Strategy Inventory Reservation Matrix",
-          badge: "Strategy Matrix"
-        },
-        {
-          url: "/flashsale-screens/jmeter_redis_lua_summary.png",
-          title: "JMeter Concurrency Benchmark (5,000 Reqs / 100 Threads)",
-          badge: "Load Benchmark"
         }
       ],
       caseStudy: {
-        executiveSummary: "Engineered a high-concurrency flash sale backend in Java 21 and Spring Boot, systematically benchmarking 4 inventory decrement strategies under intense traffic to achieve absolute zero overselling and zero data drift.",
+        executiveSummary: "Built a Java 21 and Spring Boot ordering backend with Redis Lua for inventory, MySQL for orders, and a transactional Kafka outbox. In one local Redis Lua load run, all 1,000 units sold and Redis and MySQL agreed on the final stock.",
         businessContext: "E-commerce platforms experience severe traffic spikes during flash sales, where tens of thousands of buyers attempt to purchase limited inventory within seconds. Standard database architectures collapse due to row-lock contention and lock wait timeouts.",
         problemStatement: "The system must process thousands of concurrent purchase attempts without overselling inventory, prevent cascading database deadlocks, maintain strict consistency between in-memory caches and relational databases, and recover gracefully from service crashes.",
         systemConstraints: [
-          "Absolute zero overselling under all concurrent load scenarios.",
-          "Sub-200ms p95 latency under high thread saturation.",
-          "Dual-write consistency between Redis cache and MySQL database.",
+          "Keep available inventory nonnegative under concurrent orders.",
+          "Reconcile Redis and MySQL stock after failures.",
           "Asynchronous order processing without data loss during broker downtime."
         ],
         architecture: "Domain-Driven Design (DDD) modular monolith split across 5 Maven modules, running on Java 21 Virtual Threads (Project Loom), Redis 7.x Lua scripts for atomic in-memory gating, MySQL 8.0 for transactional persistence, and Apache Kafka 3.9 for reliable asynchronous event processing.",
         architectureHighlights: [
-          "5 DDD Maven modules: domain, application, infrastructure, bootstrap, and benchmark.",
+          "5 Maven modules: domain, application, infrastructure, controller, and start.",
           "Project Loom Virtual Threads handling high concurrent IO without thread-pool exhaustion.",
-          "Resilience4j adaptive rate limiting rejecting excess traffic with HTTP 429."
+          "Resilience4j fixed-period rate limiting with an HTTP 429 response."
         ],
         deepDecisions: [
           {
             title: "In-Memory Atomic Pre-Gating via Redis Lua",
             technique: "Single-Threaded Lua Script Execution",
-            mechanism: "Executes stock check and deduction atomically in Redis memory. If available inventory is insufficient, the request is rejected immediately without generating any database load.",
-            impact: "Filters out 80%+ of failing traffic before touching MySQL, eliminating lock contention."
+            mechanism: "Checks and deducts stock atomically in Redis. A stock rejection skips the order write.",
+            impact: "The Redis Lua run rejected 4,000 requests after stock ran out and recorded zero MySQL lock timeouts."
           },
           {
             title: "Two-Layer Compensation & Scheduled Reconciliation",
-            technique: "SAGA-Style Rollback + 30s Drift Healer",
-            mechanism: "Layer 1: When a MySQL transaction fails after a Redis decrement, an immediate asynchronous INCR compensation restores Redis stock. Layer 2: A scheduled background worker checks actual settled orders against Redis stock every 30 seconds and repairs discrepancies.",
-            impact: "Ensures total data convergence between memory and persistent storage even across node crashes."
+            technique: "Redis compensation and scheduled reconciliation",
+            mechanism: "If an order write fails after a Redis decrement, the order service attempts to restore Redis stock. A scheduled job checks for remaining differences against MySQL.",
+            impact: "The recovery paths address both the immediate write failure and persistent stock drift."
           },
           {
             title: "Transactional Outbox Pattern for Asynchronous Ordering",
             technique: "Database-Coupled Event Publishing",
             mechanism: "Order records and corresponding order_created events are written within the same local database transaction. An outbox polling worker then streams events to Apache Kafka with retry policies.",
-            impact: "Eliminates dual-write anomalies and guarantees at-least-once message delivery without distributed two-phase commit protocols."
+            impact: "A committed order and its event are recorded together. The worker can retry publication separately."
           }
         ],
         failureModesAndTradeoffs: [
           {
             failureMode: "Redis Instance Network Partition",
-            mitigation: "Circuit breaker switches to conditional database updates with strict rate limiting.",
-            tradeOff: "Throughput temporarily decreases to preserve absolute transactional correctness."
+            mitigation: "The lab exposes a separate conditional MySQL strategy. Redis-dependent operations require Redis or an explicit strategy change.",
+            tradeOff: "Operators need separate evidence for behavior during a Redis outage."
           },
           {
             failureMode: "Kafka Broker Unavailability",
@@ -562,13 +551,13 @@ export const portfolioData: PortfolioData = {
         testingAndVerification: [
           {
             type: "Apache JMeter Concurrency Benchmark",
-            details: "5,000 total requests executed by 100 concurrent threads against 100 available items.",
-            result: "Exactly 100 items sold, 0 oversells, 443.03 req/s throughput (vs 84.7 req/s on naive DB)."
+            details: "One local pair on revision 04f5108, with 5,000 attempts, 100 threads, and 1,000 units in each arm.",
+            result: "Redis Lua with compensation recorded 1,000 orders, 4,000 stock rejections, and zero oversells. The MySQL arm recorded 18 lock timeouts and 180 HTTP 429 responses."
           },
           {
-            type: "Chaos Engineering & Network Injection",
-            details: "Simulated MySQL socket timeouts and killed worker processes during active flash-sale runs.",
-            result: "Compensation workers recovered 100% of stranded stock reservations with zero data drift."
+            type: "Kafka Recovery and Client Retry",
+            details: "Stopped the local broker, created an order, replayed its idempotency key, then restarted Kafka.",
+            result: "MySQL stored one order and one outbox row. A test consumer read two Kafka records with the same key and identical payload hashes."
           }
         ],
         deploymentAndObservability: [
@@ -577,22 +566,13 @@ export const portfolioData: PortfolioData = {
           "ELK centralized logging tracing transaction correlation IDs across services."
         ],
         operationalOutcomes: [
-          "Zero oversells achieved across all benchmark and chaos engineering test runs.",
-          "Throughput increased by 5.23x compared to conditional database locking baselines.",
-          "Average transaction latency dropped from 1,084ms to 165.95ms under heavy concurrent load."
+          "The observed Redis Lua run sold exactly the 1,000 available units.",
+          "Both Redis and MySQL reported zero remaining stock in that run."
         ],
         gallery: [
-          { url: "/flashsale-screens/architecture-overview.png", title: "Complete System Architecture & Gating Flow", badge: "Architecture Overview" },
-          { url: "/flashsale-screens/strategy-comparison.png", title: "Strategy Matrix & Bottleneck Shift Analysis", badge: "Strategy Matrix" },
-          { url: "/flashsale-screens/strategy-comparison-flow.png", title: "Distributed Inventory Decrement Sequence", badge: "Strategy Flow" },
-          { url: "/flashsale-screens/strategy-routing-and-recovery.png", title: "Automated Compensation & Recovery Routing", badge: "Routing & Recovery" },
           { url: "/flashsale-screens/ddd-modules.png", title: "DDD 5-Maven-Module Structural Layout", badge: "DDD Architecture" },
           { url: "/flashsale-screens/ddd-module-layout.png", title: "Ports & Adapters Boundary Dependencies", badge: "Module Boundaries" },
-          { url: "/flashsale-screens/jmeter_redis_lua_summary.png", title: "JMeter Benchmark: 443 req/s with 0.00% Error", badge: "JMeter Summary" },
-          { url: "/flashsale-screens/jmeter_redis_lua_throughput.png", title: "Throughput Distribution under 100 Threads", badge: "Throughput Curve" },
-          { url: "/flashsale-screens/jmeter_redis_lua_latency.png", title: "Flat Latency Distribution Profile", badge: "Latency Curve" },
-          { url: "/flashsale-screens/grafana_system_metrics.png", title: "Grafana JVM & Order Metric Monitoring", badge: "Grafana Metrics" },
-          { url: "/flashsale-screens/elk_conditional_db_bottleneck.png", title: "Centralized Kibana Logging capturing Lock Timeouts", badge: "ELK Centralized Log" }
+          { url: "/flashsale-screens/grafana_system_metrics.png", title: "Historical Grafana JVM and order dashboard", badge: "Grafana Metrics" }
         ]
       }
     },
@@ -1041,7 +1021,7 @@ export const portfolioData: PortfolioData = {
       title: "Mini Digital Banking Platform",
       category: "Fintech & Banking",
       statusBadge: "Fintech MVP",
-      role: "Backend Software Engineer",
+      role: "Software Engineer & AI Engineer",
       period: "Nov. 2025 – Dec. 2025",
       thesis: "Modular digital banking service enforcing double-entry ledger integrity, deterministic deadlock-free transfer locking, client idempotency-key replay, and DB-backed refresh-token rotation.",
       representativeImage: "/banking-screens/banking-platform-overview.svg",

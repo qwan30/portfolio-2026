@@ -63,12 +63,10 @@ export function Hero() {
 
             <a
               href={personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="h-12 px-5 rounded-full bg-cream-card hover:bg-cream-soft text-ink border border-cream-hairline font-sans text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2"
             >
               <FileText className="w-4 h-4 text-ink-muted" />
-              <span>Resume (PDF)</span>
+              <span>Resumes</span>
             </a>
 
             <div className="flex items-center gap-4 pl-1">
@@ -111,10 +109,10 @@ export function Hero() {
             <div className="absolute bottom-4 left-3 sm:left-4 right-3 sm:right-4 z-20 rounded-xl bg-obsidian/94 text-light-ink backdrop-blur-md border border-obsidian-hairline px-4 py-3 flex items-center justify-between gap-3 shadow-xl">
               <div className="min-w-0">
                 <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-sand-gold">
-                  Production Verified
+                  FPT Software · CoLink
                 </p>
                 <p className="font-sans text-xs font-semibold text-light-ink truncate mt-0.5">
-                  0 Oversells · 30+ Active Staff · 95.2% RAG
+                  Backend Developer Intern · Jul – Nov 2026
                 </p>
               </div>
               <span className="w-2 h-2 rounded-full bg-verified-dark shrink-0" aria-hidden="true" />

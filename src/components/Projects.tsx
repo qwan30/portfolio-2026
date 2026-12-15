@@ -1,3 +1,4 @@
+import { pharma } from '../data/additions';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -24,6 +25,7 @@ interface PosterStyle {
 }
 
 const POSTER_STYLES: Record<string, PosterStyle> = {
+  pharmamatch: { monogram: 'PM.', bg: '#154634', accent: '#b2e7c7', ink: '#fff', motif: 'grid' },
   'vijaco-doc-mgmt': {
     monogram: 'VJ.',
     bg: 'linear-gradient(150deg, #1b6b4a 0%, #0e3d2a 100%)',
@@ -180,9 +182,22 @@ interface ProjectsProps {
   onSelectProject: (project: UnifiedProject) => void;
 }
 
+const projectPriority = [
+  'pharmamatch',
+  'flash-sale-concurrency-engine',
+  'ledger-credit-system',
+  'ai-hospital-knowledge-assistant',
+];
+
+function projectRank(id: string): number {
+  const index = projectPriority.indexOf(id);
+  return index === -1 ? projectPriority.length : index;
+}
+
 export function Projects({ onExpandImage, onSelectProject }: ProjectsProps) {
   const allProjects = useMemo<UnifiedProject[]>(
-    () => [...portfolioData.featuredProjects, ...portfolioData.secondaryProjects],
+    () => [pharma, ...portfolioData.featuredProjects, ...portfolioData.secondaryProjects]
+      .sort((left, right) => projectRank(left.id) - projectRank(right.id)),
     []
   );
 
@@ -316,7 +331,7 @@ export function Projects({ onExpandImage, onSelectProject }: ProjectsProps) {
             </h2>
           </div>
           <p className="lg:col-span-4 font-sans text-sm sm:text-base text-ink-secondary leading-relaxed pb-2">
-            Eight engineered systems spanning enterprise document security, high-concurrency flash-sale reservation, clinical ERP modular monoliths, double-entry financial ledgers, and citation-gated Graph RAG.
+            Projects spanning pharmacy procurement, enterprise document security, high-concurrency flash-sale reservation, clinical ERP modular monoliths, double-entry financial ledgers, and citation-gated Graph RAG.
           </p>
         </div>
       </section>
@@ -331,7 +346,7 @@ export function Projects({ onExpandImage, onSelectProject }: ProjectsProps) {
           <div className="sticky top-0 h-[100dvh] flex flex-col justify-between py-20 px-5 sm:px-8 md:px-12 lg:px-16 overflow-hidden">
             <div className="max-w-7xl mx-auto w-full flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-light-muted">
               <span>02 / Selected Work</span>
-              <span className="tabular-nums">01 — 08</span>
+              <span className="tabular-nums">01 — {String(allProjects.length).padStart(2, '0')}</span>
             </div>
 
             <div
@@ -501,7 +516,7 @@ export function Projects({ onExpandImage, onSelectProject }: ProjectsProps) {
                   Complete Engineering Index
                 </span>
                 <h3 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl uppercase tracking-[-0.03em] text-light-ink">
-                  All 08 Verified Systems &amp; Architecture Evidence
+                  All {allProjects.length} Systems &amp; Architecture Evidence
                 </h3>
               </div>
               <span className="font-mono text-xs text-light-muted tabular-nums">

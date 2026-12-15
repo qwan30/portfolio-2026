@@ -1,3 +1,4 @@
+import { FilmGroup } from './PortfolioExtras';
 import { useRef } from 'react';
 import {
   Activity,
@@ -139,6 +140,7 @@ export function CaseStudyModal({ project, onClose, onExpandImage }: CaseStudyMod
               <p className="font-sans text-sm sm:text-base text-ink leading-relaxed">
                 {project.caseStudy.executiveSummary}
               </p>
+              <FilmGroup key={project.id} id={project.id} />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-lg bg-cream-card border border-cream-hairline">
                   <strong className="font-mono text-[11px] uppercase tracking-wider text-ink-muted block mb-1.5">

@@ -101,11 +101,9 @@ export function Footer({ onOpenContact }: FooterProps) {
 
           <a
             href={personal.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="h-13 px-6 rounded-full border border-obsidian-hairline-strong hover:border-light-ink text-light-ink font-mono text-xs uppercase tracking-wider font-semibold transition-colors inline-flex items-center gap-1.5"
           >
-            <span>Resume (PDF)</span>
+            <span>Resumes</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>

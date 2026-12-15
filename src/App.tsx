@@ -1,3 +1,4 @@
+import { Demos, ExperienceResearch } from './components/PortfolioExtras';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { portfolioData } from './data/portfolioData';
@@ -19,9 +20,12 @@ import ContactModal from './components/ContactModal';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
+  { id: 'demos', label: 'Demos' },
   { id: 'work', label: 'Work' },
   { id: 'engineering', label: 'Focus' },
   { id: 'skills', label: 'Stack' },
+  { id: 'experience', label: 'CoLink' },
+  { id: 'research', label: 'Research' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
 ] as const;
@@ -168,7 +172,7 @@ function App() {
           <nav
             ref={navRef}
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-7 font-mono text-[11px] uppercase tracking-[0.14em] font-medium nav-scrollspy"
+            className="hidden lg:flex items-center gap-3 xl:gap-6 font-mono text-[11px] uppercase tracking-[0.14em] font-medium nav-scrollspy"
           >
             {NAV_ITEMS.map((item) => (
               <a
@@ -184,8 +188,6 @@ function App() {
           <div className="flex items-center gap-2.5">
             <a
               href={personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full font-mono text-[11px] font-semibold uppercase tracking-wider border transition-colors ${
                 isDarkHeader
                   ? 'border-obsidian-hairline-strong text-light-secondary hover:text-light-ink hover:border-light-ink'
@@ -214,7 +216,7 @@ function App() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className={`md:hidden w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-colors ${
+              className={`lg:hidden w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-colors ${
                 isDarkHeader
                   ? 'border-obsidian-hairline-strong text-light-ink'
                   : 'border-cream-hairline text-ink'
@@ -237,7 +239,7 @@ function App() {
       {isMobileMenuOpen ? (
         <div
           onClick={() => setIsMobileMenuOpen(false)}
-          className="fixed inset-0 z-30 bg-black/55 backdrop-blur-xs md:hidden pt-16"
+          className="fixed inset-0 z-30 bg-black/55 backdrop-blur-xs lg:hidden pt-16 overflow-y-auto"
         >
           <nav
             id="mobile-nav-drawer"
@@ -257,13 +259,11 @@ function App() {
             ))}
             <a
               href={personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}
               className="min-h-11 flex items-center gap-2 px-2 rounded-lg text-sand-gold hover:bg-obsidian-elevated transition-colors mt-2 pt-2 border-t border-obsidian-hairline"
             >
               <FileText className="w-4 h-4" />
-              <span>Resume (PDF)</span>
+              <span>Resumes</span>
             </a>
           </nav>
         </div>
@@ -272,6 +272,7 @@ function App() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
+        <Demos />
         <Projects
           onExpandImage={setLightboxData}
           onSelectProject={setSelectedProject}
@@ -280,6 +281,7 @@ function App() {
         <EngineeringFocus />
         <Skills />
         <MetricsBars />
+        <ExperienceResearch />
         <Credentials onExpandImage={setLightboxData} />
         <ArchitectureWireframes />
       </main>
