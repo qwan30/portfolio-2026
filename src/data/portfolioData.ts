@@ -203,6 +203,12 @@ export const portfolioData: PortfolioData = {
     ],
     certifications: [
       {
+        name: "Global Consumer Intelligence (GCI World)",
+        issuer: "Matsuo-Iwasawa Laboratory, The University of Tokyo",
+        year: "Aug 2026",
+        image: "/certificates/gci-world-2026.png"
+      },
+      {
         name: "Architecting Solutions on AWS",
         issuer: "Amazon Web Services",
         year: "2026",

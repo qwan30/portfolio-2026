@@ -154,7 +154,7 @@ export function Credentials({ onExpandImage }: CredentialsProps) {
                   </h3>
                   <p className="font-sans text-xs sm:text-sm text-ink-secondary">
                     {inArchiveView
-                      ? 'AWS Architecting, DeepLearning.AI RAG, Google UX & Tết Luôn Vui fundraising leadership (3,550,000 VNĐ).'
+                      ? 'GCI World, AWS Architecting, DeepLearning.AI RAG, Google UX & Tết Luôn Vui fundraising leadership (3,550,000 VNĐ).'
                       : `${activeDoc.issuer} · ${activeDoc.kind}`}
                   </p>
                 </div>
