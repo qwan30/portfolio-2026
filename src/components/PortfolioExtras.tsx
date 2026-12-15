@@ -96,6 +96,14 @@ export function ExperienceResearch() {
         <img className="w-full rounded-xl" loading="lazy" width="1672" height="940" src="/colink-trace.webp" alt="A highlighted paragraph linked to three requirements by blue threads" />
         <figcaption className="mt-3 text-sm text-ink-secondary">Traceability · Reviewers can follow a changed passage to the requirements it affects.</figcaption>
       </figure>
+      <figure>
+        <img className="w-full rounded-xl" loading="lazy" src="/colink-knowledge-graph.webp" alt="CoLink knowledge graph showing a business rule, related nodes and its source evidence" />
+        <figcaption className="mt-3 text-sm text-ink-secondary">Knowledge graph · Explore connections between a business rule, related requirements and source evidence.</figcaption>
+      </figure>
+      <figure>
+        <img className="w-full rounded-xl" loading="lazy" src="/colink-change-impact.webp" alt="CoLink governance hub showing a change, linked requirement and affected technical task" />
+        <figcaption className="mt-3 text-sm text-ink-secondary">Change and impact · Compare a proposed revision and inspect its linked requirement and technical task.</figcaption>
+      </figure>
     </article>
     <section id="research" className={wrap + ' border-t border-cream-hairline'}>
       <h2 className={heading}>Research papers</h2>
