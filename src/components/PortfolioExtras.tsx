@@ -4,6 +4,7 @@ import { papers, resumes } from '../data/additions';
 import { DIALOG_LIGHT_DISMISS, useNativeModal } from '../hooks/useNativeModal';
 
 const films = [
+  { id: 'hospital-management-system', name: 'Hospital Management System', slug: 'hms', times: ['1:04', '3:54'] },
   { id: 'flash-sale-concurrency-engine', name: 'Flash Sale Concurrency Engine', slug: 'flash-sale', times: ['1:08', '4:48'] },
   { id: 'pharmamatch', name: 'PharmaMatch AI', slug: 'pharmamatch', times: ['1:12', '5:03'] },
   { id: 'ai-hospital-knowledge-assistant', name: 'Hospital Knowledge Assistant', slug: 'hospital', times: ['1:08', '4:13'] },
@@ -60,7 +61,7 @@ export function Demos() {
   return <section id="demos" data-theme-band="dark" className="bg-obsidian text-light-ink scroll-mt-16">
     <div className={wrap}>
       <div className="flex items-center gap-4 mb-5">
-        <span className={label + ' text-sand-gold'}>06 videos · Synthetic data</span>
+        <span className={label + ' text-sand-gold'}>08 videos · Synthetic data</span>
         <span className="flex-1 h-px bg-obsidian-hairline-strong" />
         <a href="#projects" className="text-sm underline underline-offset-4">All projects ↓</a>
       </div>
