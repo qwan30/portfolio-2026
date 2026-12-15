@@ -31,7 +31,7 @@ export function FilmGroup({ id }: { id: string }) {
           <span className="relative block rounded-xl overflow-hidden bg-black">
             <img src={clip.path + '.webp'} alt="" loading="lazy" className="aspect-video object-cover w-full opacity-85 group-hover:opacity-100" />
             <span className="absolute inset-0 grid place-items-center">
-              <Play aria-hidden className="w-10 h-10 p-3 rounded-full bg-cream text-ink fill-current" />
+              <Play aria-hidden className="w-11 h-11 p-3 rounded-full bg-sand-gold text-obsidian fill-current shadow-lg transition-transform motion-safe:group-hover:scale-110" />
             </span>
           </span>
           <span className="flex flex-wrap justify-between items-center gap-1 mt-2 text-sm font-semibold">{clip.kind}
@@ -58,8 +58,12 @@ export function FilmGroup({ id }: { id: string }) {
 export function Demos() {
   return <section id="demos" data-theme-band="dark" className="bg-obsidian text-light-ink scroll-mt-16">
     <div className={wrap}>
-      <p className={label + ' text-sand-gold mb-3'}>Product demos · Synthetic data</p>
-      <h2 className={heading}>Watch the demos</h2>
+      <div className="flex items-center gap-4 mb-5">
+        <span className={label + ' text-sand-gold'}>04 videos · Synthetic data</span>
+        <span className="flex-1 h-px bg-obsidian-hairline-strong" />
+        <a href="#projects" className="text-sm underline underline-offset-4">All projects ↓</a>
+      </div>
+      <h2 className={heading}>Watch the <span className="text-sand-gold">demos</span></h2>
       <div className="grid lg:grid-cols-2 gap-9">
         {films.map(film => <article key={film.id}>
           <h3 className="font-display text-xl font-semibold mb-4">{film.name}</h3>
@@ -84,6 +88,14 @@ export function ExperienceResearch() {
         <p>I built background workers that tracked document revisions, split specifications into passages and updated the search index in batches. I also helped connect requirements to their sources in Neo4j so reviewers could trace a change back to the original paragraph.</p>
         <p>For the AI pipeline, I compared extraction models and ways to split documents for retrieval. I prototyped a check that used model token scores to flag citations for human review.</p>
       </div>
+      <figure>
+        <img className="w-full rounded-xl" loading="lazy" width="1672" height="940" src="/colink-index.webp" alt="Revised specification pages split into individual index cards" />
+        <figcaption className="mt-3 text-sm text-ink-secondary">Document indexing · Each revision becomes a set of searchable passages.</figcaption>
+      </figure>
+      <figure>
+        <img className="w-full rounded-xl" loading="lazy" width="1672" height="940" src="/colink-trace.webp" alt="A highlighted paragraph linked to three requirements by blue threads" />
+        <figcaption className="mt-3 text-sm text-ink-secondary">Traceability · Reviewers can follow a changed passage to the requirements it affects.</figcaption>
+      </figure>
     </article>
     <section id="research" className={wrap + ' border-t border-cream-hairline'}>
       <h2 className={heading}>Research papers</h2>

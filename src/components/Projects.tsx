@@ -1,3 +1,4 @@
+import { Demos, FilmGroup } from './PortfolioExtras';
 import { pharma } from '../data/additions';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
@@ -336,6 +337,7 @@ export function Projects({ onExpandImage, onSelectProject }: ProjectsProps) {
         </div>
       </section>
 
+      <Demos />
       <section
         id="work"
         tabIndex={-1}
@@ -615,6 +617,7 @@ export function Projects({ onExpandImage, onSelectProject }: ProjectsProps) {
                         ))}
                       </div>
 
+                      <FilmGroup id={project.id} />
                       <div className="pt-4 mt-auto border-t border-obsidian-hairline flex flex-wrap items-center justify-between gap-3">
                         <button
                           type="button"

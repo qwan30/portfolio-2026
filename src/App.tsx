@@ -1,4 +1,4 @@
-import { Demos, ExperienceResearch } from './components/PortfolioExtras';
+import { ExperienceResearch } from './components/PortfolioExtras';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { portfolioData } from './data/portfolioData';
@@ -20,11 +20,11 @@ import ContactModal from './components/ContactModal';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'demos', label: 'Demos' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Projects' },
+  { id: 'demos', label: '▶ Video demos' },
   { id: 'engineering', label: 'Focus' },
   { id: 'skills', label: 'Stack' },
-  { id: 'experience', label: 'CoLink' },
+  { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
@@ -172,13 +172,15 @@ function App() {
           <nav
             ref={navRef}
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-3 xl:gap-6 font-mono text-[11px] uppercase tracking-[0.14em] font-medium nav-scrollspy"
+            className="hidden lg:grid grid-flow-col grid-rows-2 items-center gap-x-3 xl:gap-x-6 font-mono text-[11px] uppercase tracking-[0.14em] font-medium nav-scrollspy"
           >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="py-1 opacity-70 hover:opacity-100 transition-opacity"
+                className={item.id === 'demos'
+                  ? 'text-[10px] tracking-wide font-bold rounded-full px-2 py-1 bg-sand-gold text-obsidian hover:bg-white'
+                  : `py-1 opacity-70 hover:opacity-100 transition-opacity ${item.id === 'work' ? 'text-center' : 'row-span-2'}`}
               >
                 {item.label}
               </a>
@@ -272,7 +274,6 @@ function App() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
-        <Demos />
         <Projects
           onExpandImage={setLightboxData}
           onSelectProject={setSelectedProject}
