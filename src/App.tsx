@@ -20,7 +20,7 @@ import ContactModal from './components/ContactModal';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Projects' },
+  { id: 'projects', label: 'Projects' },
   { id: 'demos', label: '▶ Video demos' },
   { id: 'engineering', label: 'Focus' },
   { id: 'skills', label: 'Stack' },
@@ -180,7 +180,7 @@ function App() {
                 href={`#${item.id}`}
                 className={item.id === 'demos'
                   ? 'text-[10px] tracking-wide font-bold rounded-full px-2 py-1 bg-sand-gold text-obsidian hover:bg-white'
-                  : `py-1 opacity-70 hover:opacity-100 transition-opacity ${item.id === 'work' ? 'text-center' : 'row-span-2'}`}
+                  : `py-1 opacity-70 hover:opacity-100 transition-opacity ${item.id === 'projects' ? 'text-center' : 'row-span-2'}`}
               >
                 {item.label}
               </a>
