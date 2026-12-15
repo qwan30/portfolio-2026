@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Play, X } from 'lucide-react';
 import { papers, resumes } from '../data/additions';
 import { DIALOG_LIGHT_DISMISS, useNativeModal } from '../hooks/useNativeModal';
+import type { LightboxData } from './ImageLightbox';
 
 const films = [
   { id: 'hospital-management-system', name: 'Hospital Management System', slug: 'hms', times: ['1:04', '3:54'] },
@@ -76,7 +77,11 @@ export function Demos() {
   </section>;
 }
 
-export function ExperienceResearch() {
+export function ExperienceResearch({ onExpandImage }: { onExpandImage: (data: LightboxData) => void }) {
+  const images = [
+    { url: '/colink-knowledge-graph.webp', title: 'CoLink knowledge graph', description: 'Explore connections between a business rule, related requirements and source evidence.' },
+    { url: '/colink-change-impact.webp', title: 'CoLink change and impact', description: 'Compare a proposed revision and inspect its linked requirement and technical task.' },
+  ];
   return <div className="bg-cream text-ink" data-theme-band="light">
     <article id="experience" className={wrap + ' grid md:grid-cols-2 gap-6'}>
       <div>
@@ -91,11 +96,15 @@ export function ExperienceResearch() {
         <p>For the AI pipeline, I compared extraction models and ways to split documents for retrieval. I prototyped a check that used model token scores to flag citations for human review.</p>
       </div>
       <figure>
-        <img className="w-full rounded-xl" loading="lazy" src="/colink-knowledge-graph.webp" alt="CoLink knowledge graph showing a business rule, related nodes and its source evidence" />
+        <button type="button" className="w-full min-h-40 cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4" aria-label="Enlarge CoLink knowledge graph" onClick={() => onExpandImage({ ...images[0], images, initialIndex: 0 })}>
+          <img className="w-full rounded-xl" loading="lazy" src={images[0].url} alt="CoLink knowledge graph showing a business rule, related nodes and its source evidence" />
+        </button>
         <figcaption className="mt-3 text-sm text-ink-secondary">Knowledge graph · Explore connections between a business rule, related requirements and source evidence.</figcaption>
       </figure>
       <figure>
-        <img className="w-full rounded-xl" loading="lazy" src="/colink-change-impact.webp" alt="CoLink governance hub showing a change, linked requirement and affected technical task" />
+        <button type="button" className="w-full min-h-40 cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4" aria-label="Enlarge CoLink change and impact" onClick={() => onExpandImage({ ...images[1], images, initialIndex: 1 })}>
+          <img className="w-full rounded-xl" loading="lazy" src={images[1].url} alt="CoLink governance hub showing a change, linked requirement and affected technical task" />
+        </button>
         <figcaption className="mt-3 text-sm text-ink-secondary">Change and impact · Compare a proposed revision and inspect its linked requirement and technical task.</figcaption>
       </figure>
     </article>

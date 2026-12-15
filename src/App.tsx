@@ -282,7 +282,7 @@ function App() {
         <EngineeringFocus />
         <Skills />
         <MetricsBars />
-        <ExperienceResearch />
+        <ExperienceResearch onExpandImage={setLightboxData} />
         <Credentials onExpandImage={setLightboxData} />
         <ArchitectureWireframes />
       </main>
