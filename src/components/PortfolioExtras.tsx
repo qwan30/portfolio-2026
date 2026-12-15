@@ -90,14 +90,6 @@ export function ExperienceResearch() {
         <p>For the AI pipeline, I compared extraction models and ways to split documents for retrieval. I prototyped a check that used model token scores to flag citations for human review.</p>
       </div>
       <figure>
-        <img className="w-full rounded-xl" loading="lazy" width="1672" height="940" src="/colink-index.webp" alt="Revised specification pages split into individual index cards" />
-        <figcaption className="mt-3 text-sm text-ink-secondary">Document indexing · Each revision becomes a set of searchable passages.</figcaption>
-      </figure>
-      <figure>
-        <img className="w-full rounded-xl" loading="lazy" width="1672" height="940" src="/colink-trace.webp" alt="A highlighted paragraph linked to three requirements by blue threads" />
-        <figcaption className="mt-3 text-sm text-ink-secondary">Traceability · Reviewers can follow a changed passage to the requirements it affects.</figcaption>
-      </figure>
-      <figure>
         <img className="w-full rounded-xl" loading="lazy" src="/colink-knowledge-graph.webp" alt="CoLink knowledge graph showing a business rule, related nodes and its source evidence" />
         <figcaption className="mt-3 text-sm text-ink-secondary">Knowledge graph · Explore connections between a business rule, related requirements and source evidence.</figcaption>
       </figure>
